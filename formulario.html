@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cadastro</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav-container">
+    <h2 class="logo">DevSpace</h2>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="formulario.html">Cadastro</a></li>
+      <li><a href="galeria.html">Projetos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="form-page">
+
+  <h1>Cadastro</h1>
+
+  <form id="formulario">
+
+    <div class="form-group">
+      <label>Nome</label>
+
+      <input type="text" id="nome" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="form-group">
+      <label>Idade</label>
+
+      <input type="number">
+    </div>
+
+    <div class="form-group">
+      <label>Curso favorito</label>
+
+      <select>
+        <option>HTML</option>
+        <option>CSS</option>
+        <option>JavaScript</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Mensagem</label>
+
+      <textarea rows="5"></textarea>
+    </div>
+
+    <button type="submit" class="btn">
+      Enviar
+    </button>
+
+    <p id="mensagem"></p>
+
+  </form>
+
+</main>
+
+<script src="js/scripts.js"></script>
+
+</body>
+</html>

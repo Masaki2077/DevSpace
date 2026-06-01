@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Projetos</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+  <nav class="nav-container">
+
+    <h2 class="logo">DevSpace</h2>
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="index.html">Início</a>
+      </li>
+
+      <li>
+        <a href="formulario.html">Cadastro</a>
+      </li>
+
+      <li>
+        <a href="galeria.html">Projetos</a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+</header>
+
+<main class="gallery-page">
+
+  <h1 class="gallery-title">
+    Galeria de Projetos
+  </h1>
+
+  <!-- PROJETOS -->
+
+  <section class="gallery-grid">
+
+    <div class="project-card">
+
+      <img
+        src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+        alt="Projeto Landing Page"
+      >
+
+      <div class="project-info">
+
+        <h3>Landing Page</h3>
+
+        <p>
+          Estrutura de site moderno usando HTML e CSS.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="project-card">
+
+      <img
+        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"
+        alt="Projeto Formulário"
+      >
+
+      <div class="project-info">
+
+        <h3>Formulário</h3>
+
+        <p>
+          Formulário simples com validação em JavaScript.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="project-card">
+
+      <img
+        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop"
+        alt="Projeto Dashboard"
+      >
+
+      <div class="project-info">
+
+        <h3>Dashboard</h3>
+
+        <p>
+          Painel administrativo com gráficos e cards.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CANVAS -->
+
+  <section class="canvas-section">
+
+    <h2>
+      Área de Desenho
+    </h2>
+
+    <p class="canvas-text">
+      Segure o mouse e desenhe livremente.
+    </p>
+
+    <div class="canvas-controls">
+
+      <label for="cor">
+        Cor:
+      </label>
+
+      <input
+        type="color"
+        id="cor"
+        value="#2563eb"
+      >
+
+      <button
+        type="button"
+        class="btn"
+        id="btnLimpar"
+      >
+        Limpar
+      </button>
+
+    </div>
+
+    <div class="canvas-container">
+
+      <canvas id="meuCanvas"></canvas>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const canvas = document.getElementById("meuCanvas");
+
+  const ctx = canvas.getContext("2d");
+
+  const cor = document.getElementById("cor");
+
+  const btnLimpar = document.getElementById("btnLimpar");
+
+  let desenhando = false;
+
+  /* AJUSTAR TAMANHO */
+
+  function ajustarCanvas(){
+
+    canvas.width = canvas.offsetWidth;
+
+    canvas.height = 400;
+
+  }
+
+  ajustarCanvas();
+
+  window.addEventListener("resize", ajustarCanvas);
+
+  /* COMEÇAR DESENHO */
+
+  canvas.addEventListener("mousedown", (e) => {
+
+    desenhando = true;
+
+    ctx.beginPath();
+
+    ctx.moveTo(e.offsetX, e.offsetY);
+
+  });
+
+  /* DESENHAR */
+
+  canvas.addEventListener("mousemove", (e) => {
+
+    if(!desenhando) return;
+
+    ctx.lineWidth = 4;
+
+    ctx.lineCap = "round";
+
+    ctx.strokeStyle = cor.value;
+
+    ctx.lineTo(e.offsetX, e.offsetY);
+
+    ctx.stroke();
+
+  });
+
+  /* PARAR */
+
+  canvas.addEventListener("mouseup", () => {
+
+    desenhando = false;
+
+    ctx.beginPath();
+
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+
+    desenhando = false;
+
+    ctx.beginPath();
+
+  });
+
+  /* LIMPAR */
+
+  btnLimpar.addEventListener("click", () => {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
